@@ -1,0 +1,12 @@
+#+TITLE: cl-observability-kit
+#+DESCRIPTION: A small, deterministic observability substrate for Common Lisp.
+#+SITE_URL: https://nerima-lisp.github.io/cl-observability-kit/
+#+REPO_URL: https://github.com/nerima-lisp/cl-observability-kit
+
+- [[file:src/index.org][Home]]
+- [[file:src/getting-started.org][Getting Started]]
+- Reference
+  - [[file:src/reference/api.org][API]]
+  - [[file:src/reference/architecture.org][Architecture]]
+- Project
+  - [[file:src/project/development.org][Development]]

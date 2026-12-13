@@ -5,36 +5,37 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.5.0";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.orgsite.follows = "orgsite";
+    };
+
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     cl-concurrent-kit = {
       url = "github:nerima-lisp/cl-concurrent-kit/v0.6.1";
-      inputs.cl-nix-forge.follows = "cl-nix-forge";
       inputs.cl-date-kit.follows = "cl-date-kit";
     };
 
     cl-date-kit = {
       url = "github:nerima-lisp/cl-date-kit/v1.0.0";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.cl-nix-forge.follows = "cl-nix-forge";
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
     cl-boundary-kit = {
       url = "github:nerima-lisp/cl-boundary-kit/v2.3.0";
-      inputs.cl-nix-forge.follows = "cl-nix-forge";
     };
 
     cl-weave = {
       url = "github:nerima-lisp/cl-weave/v1.3.0";
-      inputs.cl-nix-forge.follows = "cl-nix-forge";
     };
 
     cl-log-kit = {
       url = "github:nerima-lisp/cl-log-kit/v2.2.0";
-      inputs.cl-nix-forge.follows = "cl-nix-forge";
       inputs.cl-concurrent-kit.follows = "cl-concurrent-kit";
       inputs.cl-date-kit.follows = "cl-date-kit";
     };
@@ -56,6 +57,7 @@
       self,
       nixpkgs,
       cl-nix-forge,
+      orgsite,
       cl-concurrent-kit,
       cl-date-kit,
       cl-boundary-kit,
@@ -90,8 +92,8 @@
       timeoutSeconds = 120;
 
       docs = {
-        root = ./.;
-        mkdocsYmlName = "docs/mkdocs.yml";
+        root = ./docs;
+        orgsite = orgsite;
       };
 
       treefmt.evalModule = treefmt-nix.lib.evalModule;
