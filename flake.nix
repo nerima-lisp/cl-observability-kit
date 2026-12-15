@@ -16,7 +16,7 @@
     };
 
     cl-concurrent-kit = {
-      url = "github:nerima-lisp/cl-concurrent-kit/v0.6.1";
+      url = "github:nerima-lisp/cl-concurrent-kit/v0.8.0";
       inputs.cl-date-kit.follows = "cl-date-kit";
     };
 
@@ -41,7 +41,7 @@
     };
 
     paredit-cli = {
-      url = "github:nerima-lisp/paredit-cli/v1.6.0";
+      url = "github:nerima-lisp/paredit-cli/v1.7.5";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
